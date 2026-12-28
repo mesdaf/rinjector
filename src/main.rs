@@ -1,5 +1,30 @@
 use sysinfo::{Pid, System};
 
+use windows::Win32::{Foundation::{CloseHandle, HANDLE}, System::Threading::{OpenProcess, PROCESS_QUERY_INFORMATION}};
+
+struct ProcessHandle{
+    handle: HANDLE
+}
+impl Drop for ProcessHandle{
+    fn drop(&mut self){
+        let close_result = unsafe { CloseHandle(self.handle) };
+        if let Err(err) = close_result {
+            eprintln!("Failed to close handle: {err}");
+        }
+    }
+}
+
+impl ProcessHandle{
+    pub fn open_process_handle_by_pid(pid: u32) -> Result<ProcessHandle, windows::core::Error> {
+        let handle = unsafe {
+            OpenProcess(PROCESS_QUERY_INFORMATION, false, pid)?
+        };
+
+        println!("ok handle for {}", pid);
+        Ok(ProcessHandle { handle })
+    }
+}
+
 struct ProcessInfo {
     pid: Pid,
     name: String,
@@ -41,4 +66,7 @@ fn print_processes(processes: &Vec<ProcessInfo>) {
 fn main() {
     let process_list = get_all_process();
     print_processes(&process_list);
+
+    // test
+    let process_handle = ProcessHandle::open_process_handle_by_pid(18888);
 }
