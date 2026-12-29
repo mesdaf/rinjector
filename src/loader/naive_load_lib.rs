@@ -1,7 +1,7 @@
-use super::strategy::{Loader, NaiveLoadLibrary, LoadError, LoadRequest};
+use super::strategy::{LoadError, LoadRequest, Loader, NaiveLoadLibrary};
 
-impl Loader for NaiveLoadLibrary{
-    fn load(&self, request: &LoadRequest) -> Result<(), LoadError>{
+impl Loader for NaiveLoadLibrary {
+    fn load(&self, request: &LoadRequest) -> Result<(), LoadError> {
         todo!()
     }
 }

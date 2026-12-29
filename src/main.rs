@@ -1,20 +1,17 @@
-mod process;
 mod loader;
+mod process;
 
 use core::ffi::c_void;
 use windows::Win32::System::Diagnostics::Debug::WriteProcessMemory;
 use windows::Win32::System::LibraryLoader::{GetModuleHandleA, GetProcAddress};
 use windows::Win32::System::Threading::CreateRemoteThread;
 use windows::Win32::{
-    Foundation::{HANDLE},
-    System::{
-        Memory::{MEM_COMMIT, MEM_RESERVE, PAGE_READWRITE, VirtualAllocEx},
-    },
+    Foundation::HANDLE,
+    System::Memory::{MEM_COMMIT, MEM_RESERVE, PAGE_READWRITE, VirtualAllocEx},
 };
 use windows::core::s;
 
 use process::{ProcessHandle, ProcessInfo};
-
 
 fn print_processes(processes: &Vec<ProcessInfo>) {
     for process_info in processes {

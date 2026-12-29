@@ -1,7 +1,7 @@
-use super::strategy::{Loader, RobustLoadLibrary, LoadError, LoadRequest};
+use super::strategy::{LoadError, LoadRequest, Loader, RobustLoadLibrary};
 
 impl Loader for RobustLoadLibrary {
-    fn load(&self, request:&LoadRequest) -> Result<(), LoadError>{
+    fn load(&self, request: &LoadRequest) -> Result<(), LoadError> {
         todo!()
     }
 }
