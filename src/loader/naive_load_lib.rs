@@ -16,17 +16,18 @@ pub struct NaiveLoadLibrary;
 
 impl Loader for NaiveLoadLibrary {
     fn load(&self, request: &LoadRequest) -> Result<(), LoadError> {
-        eprintln!("[DEBUG] ProcessHandle::open trying");
-
         let pid = request.pid;
         let handle = ProcessHandle::open(
             pid,
             PROCESS_CREATE_THREAD | PROCESS_VM_OPERATION | PROCESS_VM_WRITE,
-        )?;
+        )
+        .map_err(LoadError::OpenProcess)?;
 
         unsafe {
-            let h_k32 = GetModuleHandleA(s!("kernel32.dll")).unwrap();
-            let load_lib = GetProcAddress(h_k32, s!("LoadLibraryA")).unwrap();
+            let h_k32 =
+                GetModuleHandleA(s!("kernel32.dll")).map_err(LoadError::GetModuleHandleA)?;
+            let load_lib =
+                GetProcAddress(h_k32, s!("LoadLibraryA")).ok_or(LoadError::GetProcAddress)?;
 
             let dll_path = request
                 .library_path
@@ -42,16 +43,15 @@ impl Loader for NaiveLoadLibrary {
                 dll_path.len(),
                 None,
             ) {
-                Ok(_) => println!("WriteProcessMemory: OK"),
+                Ok(_) => (),
                 Err(err) => {
-                    eprintln!("WriteProcessMemory failed: {err:#?}");
                     return Err(LoadError::Windows(err));
                 }
             }
 
             let fn_ptr: extern "system" fn(*mut core::ffi::c_void) -> u32 =
                 std::mem::transmute(load_lib);
-            CreateRemoteThread(
+            match CreateRemoteThread(
                 handle.raw_handle(),
                 None,
                 0,
@@ -59,7 +59,12 @@ impl Loader for NaiveLoadLibrary {
                 Some(remote_buf),
                 0,
                 None,
-            )?;
+            ) {
+                Ok(_) => (),
+                Err(err) => {
+                    return Err(LoadError::CreatingRemoteThread(err));
+                }
+            };
         }
         Ok(())
     }
