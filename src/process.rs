@@ -2,10 +2,7 @@ use sysinfo::{Pid, System};
 
 use windows::Win32::{
     Foundation::{CloseHandle, HANDLE},
-    System::Threading::{
-        OpenProcess, PROCESS_CREATE_THREAD, PROCESS_QUERY_INFORMATION, PROCESS_VM_OPERATION,
-        PROCESS_VM_READ, PROCESS_VM_WRITE,
-    },
+    System::Threading::{OpenProcess, PROCESS_ACCESS_RIGHTS},
 };
 
 pub struct ProcessHandle {
@@ -25,21 +22,10 @@ impl ProcessHandle {
         self.handle
     }
 
-    pub fn open_process_for_injection(pid: u32) -> Result<ProcessHandle, windows::core::Error> {
-        let handle: HANDLE = unsafe {
-            OpenProcess(
-                PROCESS_CREATE_THREAD
-                    | PROCESS_QUERY_INFORMATION
-                    | PROCESS_VM_OPERATION
-                    | PROCESS_VM_WRITE
-                    | PROCESS_VM_READ,
-                false,
-                pid,
-            )?
-        };
+    pub fn open(pid: u32, access: PROCESS_ACCESS_RIGHTS) -> Result<Self, windows::core::Error> {
+        let handle = unsafe { OpenProcess(access, false, pid)? };
 
-        println!("ok handle for {}", pid);
-        Ok(ProcessHandle { handle })
+        Ok(Self { handle })
     }
 }
 
