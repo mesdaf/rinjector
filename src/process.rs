@@ -2,11 +2,9 @@ use sysinfo::{Pid, System};
 
 use windows::Win32::{
     Foundation::{CloseHandle, HANDLE},
-    System::{
-        Threading::{
-            OpenProcess, PROCESS_CREATE_THREAD, PROCESS_QUERY_INFORMATION, PROCESS_VM_OPERATION,
-            PROCESS_VM_READ, PROCESS_VM_WRITE,
-        },
+    System::Threading::{
+        OpenProcess, PROCESS_CREATE_THREAD, PROCESS_QUERY_INFORMATION, PROCESS_VM_OPERATION,
+        PROCESS_VM_READ, PROCESS_VM_WRITE,
     },
 };
 

@@ -1,23 +1,25 @@
 use std::path::PathBuf;
 use sysinfo::Pid;
 
-pub struct LoadRequest{
+pub struct LoadRequest {
     pub library_path: PathBuf,
-    pub pid: Pid
+    pub pid: Pid,
 }
-pub enum LoadError{
+
+#[derive(Debug)]
+pub enum LoadError {
     InvalidPath,
     LibraryNotFound,
     UnsupportedArch,
-    Windows(windows::core::Error)
+    Windows(windows::core::Error),
 }
-pub trait Loader{
+pub trait Loader {
     fn load(&self, request: &LoadRequest) -> Result<(), LoadError>;
 }
 
-pub enum LoadMethod{
+pub enum LoadMethod {
     NaiveLoadLibrary,
-    RobustLoadLibrary
+    RobustLoadLibrary,
 }
 
 pub struct NaiveLoadLibrary;
