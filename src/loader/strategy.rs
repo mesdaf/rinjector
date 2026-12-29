@@ -1,4 +1,5 @@
-use std::path::PathBuf;
+use ::windows::core::Error;
+use std::{os::windows, path::PathBuf};
 
 pub struct LoadRequest {
     pub library_path: PathBuf,
@@ -11,13 +12,11 @@ pub enum LoadError {
     InvalidPathEncoding,
     LibraryNotFound,
     UnsupportedArch,
-    Windows(windows::core::Error),
-}
-
-impl From<windows::core::Error> for LoadError {
-    fn from(error: windows::core::Error) -> Self {
-        Self::Windows(error)
-    }
+    GetModuleHandleA(Error),
+    OpenProcess(Error),
+    GetProcAddress,
+    CreatingRemoteThread(Error),
+    Windows(Error),
 }
 
 pub trait Loader {
