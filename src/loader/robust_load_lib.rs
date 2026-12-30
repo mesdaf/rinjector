@@ -3,7 +3,7 @@ use super::strategy::{LoadError, LoadRequest, Loader};
 pub struct RobustLoadLibrary;
 
 impl Loader for RobustLoadLibrary {
-    fn load(&self, request: &LoadRequest) -> Result<(), LoadError> {
-        Ok(())
+    fn load(&self, _request: &LoadRequest) -> Result<(), LoadError> {
+        Err(LoadError::Unimplemented)
     }
 }
