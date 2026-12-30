@@ -29,6 +29,7 @@ impl ProcessHandle {
     }
 }
 
+#[derive(Debug, Clone, PartialEq)]
 pub struct ProcessInfo {
     pub pid: Pid,
     pub name: String,
