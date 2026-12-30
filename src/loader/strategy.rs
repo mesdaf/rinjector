@@ -9,10 +9,10 @@ pub struct LoadRequest {
 #[derive(Debug)]
 pub enum LoadError {
     Unimplemented,
-    InvalidPath,
+    _InvalidPath,
     InvalidPathEncoding,
-    LibraryNotFound,
-    UnsupportedArch,
+    _LibraryNotFound,
+    _UnsupportedArch,
     GetModuleHandleA(Error),
     OpenProcess(Error),
     GetProcAddress,

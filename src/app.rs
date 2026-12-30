@@ -180,14 +180,32 @@ impl eframe::App for MyApp {
     }
 }
 
+
+
 pub fn run() -> Result<(), eframe::Error> {
+
+    let icon = image::load_from_memory(
+        include_bytes!("../assets/icon.jpg")
+    )
+    .expect("Failed to load icon")
+    .to_rgba8();
+
+    let (width, height) = icon.dimensions();
+
+    let icon_data = egui::IconData {
+        rgba: icon.into_raw(),
+        width,
+        height,
+    };
+
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([500.0, 300.0])
             .with_min_inner_size([400.0, 250.0])
             .with_resizable(false)
             .with_maximized(false)
-            .with_fullscreen(false),
+            .with_fullscreen(false)
+            .with_icon(icon_data),
         ..Default::default()
     };
 
