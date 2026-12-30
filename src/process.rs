@@ -58,15 +58,3 @@ pub fn get_all_process() -> Vec<ProcessInfo> {
 
     process_list
 }
-
-pub fn get_all_process_name() -> Vec<String> {
-    let mut all_processes_name: Vec<String> = Vec::new();
-
-    let all_processes = get_all_process();
-
-    for process in all_processes {
-        all_processes_name.push(process.name);
-    }
-
-    all_processes_name
-}
