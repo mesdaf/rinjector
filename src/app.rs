@@ -180,15 +180,10 @@ impl eframe::App for MyApp {
     }
 }
 
-
-
 pub fn run() -> Result<(), eframe::Error> {
-
-    let icon = image::load_from_memory(
-        include_bytes!("../assets/icon.jpg")
-    )
-    .expect("Failed to load icon")
-    .to_rgba8();
+    let icon = image::load_from_memory(include_bytes!("../assets/icon.jpg"))
+        .expect("Failed to load icon")
+        .to_rgba8();
 
     let (width, height) = icon.dimensions();
 

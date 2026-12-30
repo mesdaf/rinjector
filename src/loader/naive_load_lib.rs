@@ -35,7 +35,7 @@ impl Loader for NaiveLoadLibrary {
                 .ok_or(LoadError::InvalidPathEncoding)?;
             let size = (dll_path.encode_utf16().count() + 1) * 2;
 
-            let remote_buf = virtually_allocate(handle.raw_handle(), size);
+            let remote_buf = virtually_allocate(handle.raw_handle(), size)?;
             match WriteProcessMemory(
                 handle.raw_handle(),
                 remote_buf,
