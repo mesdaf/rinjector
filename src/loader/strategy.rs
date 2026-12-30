@@ -1,5 +1,5 @@
 use ::windows::core::Error;
-use std::{os::windows, path::PathBuf};
+use std::{path::PathBuf};
 
 pub struct LoadRequest {
     pub library_path: PathBuf,
@@ -8,6 +8,7 @@ pub struct LoadRequest {
 
 #[derive(Debug)]
 pub enum LoadError {
+    Unimplemented,
     InvalidPath,
     InvalidPathEncoding,
     LibraryNotFound,
