@@ -5,7 +5,7 @@ A lightweight Windows DLL injector written in Rust, featuring a graphical interf
 ## Preview
 
 <div align="center">
-  <img src="assets/preview.png" alt="rInjector Preview" width="700">
+  <img src="assets/preview.png" alt="rInjector Preview" width="500">
 </div>
 
 ## Features
