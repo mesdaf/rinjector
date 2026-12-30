@@ -1,6 +1,8 @@
+mod app;
 mod loader;
 mod memory;
 mod process;
+
 use std::path::PathBuf;
 
 use crate::loader::naive_load_lib::NaiveLoadLibrary;
@@ -22,8 +24,10 @@ fn main() {
         pid: 36844,
     };
 
-    match loader.load(&request) {
-        Ok(()) => println!("ouais réussi gg"),
-        Err(error) => println!("Error: {:?}", error),
-    }
+    // match loader.load(&request) {
+    //     Ok(()) => println!("ouais réussi gg"),
+    //     Err(error) => println!("Error: {:?}", error),
+    // }
+
+    let _ = app::run();
 }
