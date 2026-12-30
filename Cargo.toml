@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 eframe = "0.38.1"
+rfd = "0.18.0"
 sysinfo = "0.40.5"
 windows = { version = "0.101.0", features = [
     "Win32_Foundation",
