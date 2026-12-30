@@ -18,6 +18,7 @@ pub enum LoadError {
     GetProcAddress,
     CreatingRemoteThread(Error),
     Windows(Error),
+    VirtualAlloc
 }
 
 pub trait Loader {

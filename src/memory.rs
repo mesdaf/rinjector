@@ -5,10 +5,19 @@ use windows::Win32::{
 
 use core::ffi::c_void;
 
-pub fn virtually_allocate(handle: HANDLE, size: usize) -> *mut c_void {
+use crate::loader::strategy::LoadError;
+
+pub fn virtually_allocate(
+    handle: HANDLE,
+    size: usize,
+) -> Result<*mut c_void, LoadError> {
     unsafe {
         let ptr = VirtualAllocEx(handle, None, size, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
-        assert!(!ptr.is_null(), "VirtualAllocEx failed"); // à changer en result 
-        return ptr;
+
+        if ptr.is_null() {
+            return Err(LoadError::VirtualAlloc);
+        }
+
+        Ok(ptr)
     }
 }
