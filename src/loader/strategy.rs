@@ -1,5 +1,5 @@
 use ::windows::core::Error;
-use std::{path::PathBuf};
+use std::path::PathBuf;
 
 pub struct LoadRequest {
     pub library_path: PathBuf,

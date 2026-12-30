@@ -1,9 +1,9 @@
 #![windows_subsystem = "windows"]
 mod app;
+mod injector;
 mod loader;
 mod memory;
 mod process;
-mod injector;
 
 fn main() {
     let _ = app::run();

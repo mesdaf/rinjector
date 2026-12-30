@@ -1,7 +1,7 @@
 use crate::{
     injector,
     loader::strategy::LoadMethod,
-    process::{get_all_process, ProcessInfo},
+    process::{ProcessInfo, get_all_process},
 };
 
 use eframe::egui;
@@ -10,10 +10,7 @@ use std::path::PathBuf;
 const APP_NAME: &str = "rInjector";
 const LABEL_WIDTH: f32 = 80.0;
 
-const METHODS: [LoadMethod; 2] = [
-    LoadMethod::NaiveLoadLibrary,
-    LoadMethod::RobustLoadLibrary,
-];
+const METHODS: [LoadMethod; 2] = [LoadMethod::NaiveLoadLibrary, LoadMethod::RobustLoadLibrary];
 
 #[derive(Default)]
 struct MyApp {
@@ -88,44 +85,38 @@ impl MyApp {
                 }
             }
 
-            let current = self.selected_file
+            let current = self
+                .selected_file
                 .as_ref()
                 .map_or("None".to_string(), |p| p.display().to_string());
 
-            ui.label("Current:")
-                .on_hover_text(
-                    self.selected_file
-                        .as_ref()
-                        .map_or("None".to_string(), |p| p.display().to_string())
-                );
-
-            let path = self.selected_file
-                .as_ref()
-                .map_or("None".to_string(), |p| p.display().to_string());
-
-            ui.add(
-                egui::Label::new(path)
-                    .truncate()
+            ui.label("Current:").on_hover_text(
+                self.selected_file
+                    .as_ref()
+                    .map_or("None".to_string(), |p| p.display().to_string()),
             );
+
+            let path = self
+                .selected_file
+                .as_ref()
+                .map_or("None".to_string(), |p| p.display().to_string());
+
+            ui.add(egui::Label::new(path).truncate());
         });
     }
 
     fn show_run_button(&mut self, ui: &mut egui::Ui) {
         let width = ui.available_width();
 
-        if ui.add_enabled(
-            self.is_valid(),
-            egui::Button::new("Inject")
-                .min_size(egui::vec2(width, 45.0)),
-        ).clicked() {
-            if let (Some(process), Some(path)) =
-                (&self.selected_process, &self.selected_file)
-            {
-                match injector::inject(
-                    process.pid.as_u32(),
-                    path.clone(),
-                    self.selected_method,
-                ) {
+        if ui
+            .add_enabled(
+                self.is_valid(),
+                egui::Button::new("Inject").min_size(egui::vec2(width, 45.0)),
+            )
+            .clicked()
+        {
+            if let (Some(process), Some(path)) = (&self.selected_process, &self.selected_file) {
+                match injector::inject(process.pid.as_u32(), path.clone(), self.selected_method) {
                     Ok(()) => self.output = "[SUCCESS]: Operation completed.".into(),
                     Err(error) => self.output = format!("[ERROR]: {:?}", error),
                 }
@@ -146,34 +137,24 @@ impl MyApp {
     fn show_credits(&mut self, ui: &mut egui::Ui) {
         ui.add_space(12.0);
 
-
         ui.vertical_centered(|ui| {
-            ui.label(
-                egui::RichText::new("rInjector")
-                    .strong()
-                    .size(14.0)
-            );
+            ui.label(egui::RichText::new("rInjector").strong().size(14.0));
 
             ui.label(
                 egui::RichText::new("Developed by MESDAF")
                     .size(11.0)
-                    .color(egui::Color32::GRAY)
+                    .color(egui::Color32::GRAY),
             );
 
             ui.hyperlink_to(
-            "https://github.com/mesdaf/rinjector",
-            "https://github.com/mesdaf/rinjector",
+                "https://github.com/mesdaf/rinjector",
+                "https://github.com/mesdaf/rinjector",
             );
         });
     }
 }
 
-fn show_combo<T>(
-    ui: &mut egui::Ui,
-    label: &str,
-    selected: &mut T,
-    items: &[T],
-)
+fn show_combo<T>(ui: &mut egui::Ui, label: &str, selected: &mut T, items: &[T])
 where
     T: Clone + PartialEq + std::fmt::Display,
 {
