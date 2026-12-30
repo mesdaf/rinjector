@@ -85,11 +85,6 @@ impl MyApp {
                 }
             }
 
-            let current = self
-                .selected_file
-                .as_ref()
-                .map_or("None".to_string(), |p| p.display().to_string());
-
             ui.label("Current:").on_hover_text(
                 self.selected_file
                     .as_ref()
